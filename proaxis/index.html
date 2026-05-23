@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ProAxis — Smart HR Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="css/main.css"/>
+</head>
+<body>
+
+<!-- ═══════════════ LOGIN ═══════════════ -->
+<div id="loginPage">
+
+  <!-- Left panel with real image -->
+  <div class="login-left">
+    <div class="login-left-content">
+      <div class="ll-logo"><i class="fa-solid fa-bolt-lightning"></i></div>
+      <h1 class="ll-brand">ProAxis</h1>
+      <p class="ll-tagline">The all-in-one HR platform your team<br/>will actually love using.</p>
+
+      <div class="ll-stats">
+        <div class="ll-stat">
+          <div class="ll-stat-num">98%</div>
+          <div class="ll-stat-lbl">Attendance accuracy</div>
+        </div>
+        <div class="ll-stat">
+          <div class="ll-stat-num">3.2×</div>
+          <div class="ll-stat-lbl">Productivity boost</div>
+        </div>
+        <div class="ll-stat">
+          <div class="ll-stat-num">50k+</div>
+          <div class="ll-stat-lbl">Employees tracked</div>
+        </div>
+        <div class="ll-stat">
+          <div class="ll-stat-num">4.9★</div>
+          <div class="ll-stat-lbl">Average rating</div>
+        </div>
+      </div>
+
+      <div class="ll-testimonial">
+        <p>"ProAxis transformed how we manage our remote teams. Attendance, tasks, and reports all in one place — it's brilliant."</p>
+        <div class="lf-testi-user" style="display:flex;align-items:center;gap:10px">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80" alt="Sarah" class="ll-testi-img"/>
+          <div>
+            <div class="ll-testi-name">Sarah Mitchell</div>
+            <div class="ll-testi-role">Head of People Ops · TechCorp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: login form -->
+  <div class="login-right">
+    <div class="login-form-box">
+      <div class="lf-top">
+        <div class="lf-top-logo">
+          <div class="logo-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
+          <span>ProAxis</span>
+        </div>
+        <h2>Welcome back 👋</h2>
+        <p>Sign in to access your workspace</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="lf-group">
+          <label>Email address</label>
+          <div class="lf-field">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="email" id="lEmail" placeholder="admin@proaxis.com" autocomplete="off"/>
+          </div>
+          <span class="lf-err" id="lEmailErr"></span>
+        </div>
+        <div class="lf-group">
+          <label>Password</label>
+          <div class="lf-field">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="lPass" placeholder="••••••••"/>
+            <button type="button" class="eye-btn" id="eyeBtn"><i class="fa-regular fa-eye"></i></button>
+          </div>
+          <span class="lf-err" id="lPassErr"></span>
+        </div>
+        <div class="lf-row">
+          <label class="lf-check"><input type="checkbox" id="rememberMe"/><span>Remember me</span></label>
+          <a href="#" class="lf-forgot">Forgot password?</a>
+        </div>
+        <button type="submit" class="lf-submit" id="loginBtn">
+          <span>Sign In</span><i class="fa-solid fa-arrow-right-long"></i>
+        </button>
+      </form>
+
+      <div class="lf-demo">
+        <i class="fa-solid fa-circle-info"></i>
+        <div class="lf-demo-text">
+          Demo credentials
+          <div class="lf-demo-creds">
+            <span class="lf-demo-cred">admin@proaxis.com</span>
+            <span class="lf-demo-cred">Admin@123</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span style="font-size:11px;color:var(--t3)">Trusted by teams at</span>
+        <div style="display:flex;align-items:center;gap:14px;opacity:.5">
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:var(--t2)">Google</span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:var(--t2)">Stripe</span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:var(--t2)">Notion</span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:var(--t2)">Figma</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ APP SHELL ═══════════════ -->
+<div id="appShell" style="display:none">
+
+  <!-- ── SIDEBAR ── -->
+  <aside id="sidebar">
+    <div class="sb-header">
+      <div class="sb-logo-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
+      <span class="sb-brand-name">ProAxis</span>
+      <button id="sbClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="sb-profile">
+      <div class="sb-prof-img" id="sbAvatarEl">A</div>
+      <div class="sb-prof-info">
+        <strong id="sbProfName">Alex Johnson</strong>
+        <span id="sbProfRole">Senior Developer</span>
+        <div class="sb-status">Online</div>
+      </div>
+    </div>
+
+    <nav class="sb-nav">
+      <span class="sb-section">Main Menu</span>
+      <a href="#" class="sb-link active" data-page="dashboard"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+      <a href="#" class="sb-link" data-page="tasks"><i class="fa-solid fa-list-check"></i><span>Tasks</span><em class="sb-badge" id="taskBadge">0</em></a>
+      <a href="#" class="sb-link" data-page="attendance"><i class="fa-solid fa-user-check"></i><span>Attendance</span></a>
+      <a href="#" class="sb-link" data-page="reports"><i class="fa-solid fa-file-lines"></i><span>Work Reports</span></a>
+      <span class="sb-section">Tools</span>
+      <a href="#" class="sb-link" data-page="calendar"><i class="fa-regular fa-calendar-days"></i><span>Calendar</span></a>
+      <a href="#" class="sb-link" data-page="profile"><i class="fa-regular fa-circle-user"></i><span>My Profile</span></a>
+    </nav>
+
+    <div class="sb-bottom">
+      <button id="themeBtn" class="sb-theme">
+        <i class="fa-solid fa-moon" id="themeIco"></i>
+        <span id="themeLabel">Dark Mode</span>
+      </button>
+      <button id="logoutBtn" class="sb-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Sign Out</span></button>
+    </div>
+  </aside>
+
+  <div id="sbOverlay"></div>
+
+  <!-- ── MAIN WRAP ── -->
+  <div id="mainWrap">
+
+    <!-- Topbar -->
+    <header id="topbar">
+      <div class="tb-left">
+        <button id="hamburger"><i class="fa-solid fa-bars"></i></button>
+        <div class="tb-title-wrap">
+          <h2 id="tbTitle">Dashboard</h2>
+          <p id="tbSub">Good morning, Alex!</p>
+        </div>
+      </div>
+      <div class="tb-right">
+        <div id="clock"></div>
+        <button class="tb-icon-btn" id="notifToggle">
+          <i class="fa-regular fa-bell"></i>
+          <span class="tb-notif-dot" id="notifBadge"></span>
+        </button>
+        <div class="tb-user" id="tbUserBtn" data-page="profile">
+          <div class="tb-user-img" id="tbAvatarEl">A</div>
+          <span class="tb-user-name" id="tbUserName">Alex</span>
+          <i class="fa-solid fa-chevron-down" style="font-size:10px;color:var(--t3)"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- Notif Panel -->
+    <div class="notif-panel" id="notifPanel">
+      <div class="np-head"><span>Notifications</span><button id="clearNotifs">Clear all</button></div>
+      <div id="notifList" class="np-list"></div>
+    </div>
+
+    <!-- Content -->
+    <div id="content">
+
+      <!-- ─────────── DASHBOARD ─────────── -->
+      <section id="pg-dashboard" class="page-section active">
+
+        <!-- Hero banner with real office image -->
+        <div style="border-radius:var(--r);overflow:hidden;margin-bottom:22px;position:relative;height:160px;background:var(--accent-g);box-shadow:0 8px 32px rgba(79,70,229,.3)">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200&q=80" alt="office" style="width:100%;height:100%;object-fit:cover;opacity:.25;position:absolute;inset:0"/>
+          <div style="position:relative;z-index:2;padding:28px 32px;color:#fff;display:flex;align-items:center;justify-content:space-between;height:100%">
+            <div>
+              <h2 style="font-size:22px;font-weight:700;margin-bottom:6px" id="heroBanner">Good morning, Alex! 👋</h2>
+              <p style="opacity:.8;font-size:14px">Here's what's happening with your workspace today.</p>
+              <div style="display:flex;gap:16px;margin-top:14px">
+                <span style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px"><i class="fa-solid fa-circle" style="font-size:8px;color:#4ade80"></i> All systems online</span>
+                <span style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600" id="heroBannerDate"></span>
+              </div>
+            </div>
+            <div style="display:flex;gap:-8px">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="t" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.4)"/>
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt="t" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.4);margin-left:-12px"/>
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80" alt="t" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.4);margin-left:-12px"/>
+              <div style="width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-left:-12px">+8</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card" data-color="blue">
+            <div class="kpi-card-top"><div class="kpi-icon"><i class="fa-solid fa-layer-group"></i></div></div>
+            <span class="kpi-label">Total Tasks</span>
+            <span class="kpi-val" id="kpiTotal">0</span>
+            <div class="kpi-bar" style="width:75%"></div>
+            <div class="kpi-foot"><i class="fa-solid fa-arrow-trend-up"></i> +12% this week</div>
+          </div>
+          <div class="kpi-card" data-color="green">
+            <div class="kpi-card-top"><div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div></div>
+            <span class="kpi-label">Completed</span>
+            <span class="kpi-val" id="kpiDone">0</span>
+            <div class="kpi-bar" style="width:60%"></div>
+            <div class="kpi-foot"><i class="fa-solid fa-arrow-trend-up"></i> +8% this week</div>
+          </div>
+          <div class="kpi-card" data-color="amber">
+            <div class="kpi-card-top"><div class="kpi-icon"><i class="fa-solid fa-hourglass-half"></i></div></div>
+            <span class="kpi-label">Pending</span>
+            <span class="kpi-val" id="kpiPending">0</span>
+            <div class="kpi-bar" style="width:40%"></div>
+            <div class="kpi-foot"><i class="fa-solid fa-arrow-trend-down"></i> -3% this week</div>
+          </div>
+          <div class="kpi-card" data-color="purple">
+            <div class="kpi-card-top"><div class="kpi-icon"><i class="fa-solid fa-calendar-check"></i></div></div>
+            <span class="kpi-label">Attendance</span>
+            <span class="kpi-val" id="kpiAttend">0%</span>
+            <div class="kpi-bar" style="width:90%"></div>
+            <div class="kpi-foot"><i class="fa-solid fa-arrow-trend-up"></i> +5% this month</div>
+          </div>
+        </div>
+
+        <div class="dash-row">
+          <div class="card">
+            <div class="card-head">
+              <h3>Weekly Activity</h3>
+              <select id="actFilter" class="mini-sel"><option value="tasks">Tasks</option><option value="hours">Hours</option></select>
+            </div>
+            <canvas id="barChart" style="height:200px"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Task Distribution</h3></div>
+            <canvas id="donutChart" style="height:160px"></canvas>
+            <div id="donutLegend" class="donut-legend"></div>
+          </div>
+        </div>
+
+        <div class="dash-row">
+          <div class="card">
+            <div class="card-head"><h3>Recent Tasks</h3><a href="#" class="card-link" data-page="tasks">View all →</a></div>
+            <div id="recentTaskList"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Today's Status</h3></div>
+            <div id="todayStatus" class="today-status"></div>
+            <div class="quick-btns">
+              <button class="qbtn" data-page="tasks"><i class="fa-solid fa-plus"></i> New Task</button>
+              <button class="qbtn" data-page="attendance"><i class="fa-solid fa-clock"></i> Attendance</button>
+              <button class="qbtn" data-page="reports"><i class="fa-solid fa-file-pen"></i> Report</button>
+              <button class="qbtn" data-page="profile"><i class="fa-solid fa-user-pen"></i> Profile</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team spotlight row -->
+        <div class="dash-row" style="margin-bottom:18px">
+          <div class="card">
+            <div class="card-head"><h3>Team Spotlight</h3><a href="#" class="card-link">View team →</a></div>
+            <div style="display:flex;gap:16px;flex-wrap:wrap">
+              <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:200px;padding:12px;background:var(--surf2);border-radius:var(--r-sm);border:1px solid var(--border)">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="tm" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--border)"/>
+                <div><div style="font-size:13px;font-weight:600;color:var(--t1)">James Carter</div><div style="font-size:11px;color:var(--t3)">Frontend Dev</div><div style="font-size:11px;color:var(--green);margin-top:3px;font-weight:600">● Active</div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:200px;padding:12px;background:var(--surf2);border-radius:var(--r-sm);border:1px solid var(--border)">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt="tm" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--border)"/>
+                <div><div style="font-size:13px;font-weight:600;color:var(--t1)">Emily Watson</div><div style="font-size:11px;color:var(--t3)">UX Designer</div><div style="font-size:11px;color:var(--green);margin-top:3px;font-weight:600">● Active</div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:200px;padding:12px;background:var(--surf2);border-radius:var(--r-sm);border:1px solid var(--border)">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80" alt="tm" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--border)"/>
+                <div><div style="font-size:13px;font-weight:600;color:var(--t1)">Marcus Chen</div><div style="font-size:11px;color:var(--t3)">Backend Dev</div><div style="font-size:11px;color:var(--amber);margin-top:3px;font-weight:600">● In Meeting</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Productivity Progress</h3></div>
+            <div id="progBars"></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ─────────── TASKS ─────────── -->
+      <section id="pg-tasks" class="page-section">
+        <div class="task-toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="taskSearch" placeholder="Search tasks…"/>
+            <button id="clearSearch" style="display:none"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="task-filters">
+            <select id="fltStatus" class="flt-sel"><option value="">All Status</option><option value="todo">To Do</option><option value="inprogress">In Progress</option><option value="done">Done</option></select>
+            <select id="fltPriority" class="flt-sel"><option value="">All Priority</option><option value="high">🔴 High</option><option value="medium">🟡 Medium</option><option value="low">🟢 Low</option></select>
+            <select id="fltSort" class="flt-sel"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="due">Due Date</option><option value="priority">Priority</option></select>
+          </div>
+          <button class="btn-primary" id="openAddTask"><i class="fa-solid fa-plus"></i> New Task</button>
+        </div>
+        <div class="kanban" id="kanban">
+          <div class="kb-col" data-status="todo">
+            <div class="kb-col-head"><span class="kb-dot todo"></span>To Do<span class="kb-count" id="cntTodo">0</span></div>
+            <div class="kb-cards" id="cardsTodo" data-status="todo"></div>
+          </div>
+          <div class="kb-col" data-status="inprogress">
+            <div class="kb-col-head"><span class="kb-dot inprogress"></span>In Progress<span class="kb-count" id="cntInprogress">0</span></div>
+            <div class="kb-cards" id="cardsInprogress" data-status="inprogress"></div>
+          </div>
+          <div class="kb-col" data-status="done">
+            <div class="kb-col-head"><span class="kb-dot done"></span>Done<span class="kb-count" id="cntDone">0</span></div>
+            <div class="kb-cards" id="cardsDone" data-status="done"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────── ATTENDANCE ─────────── -->
+      <section id="pg-attendance" class="page-section">
+        <div class="att-banner">
+          <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=120&q=80" alt="employee" class="att-banner-img"/>
+          <div class="att-banner-info">
+            <h3 id="attBannerStatus">Not Checked In Yet</h3>
+            <p id="attBannerSub">Mark your attendance for today</p>
+          </div>
+          <button id="checkBtn" class="att-banner-btn"><i class="fa-solid fa-right-to-bracket"></i> Check In</button>
+        </div>
+
+        <div class="att-kpis">
+          <div class="att-kpi"><div class="att-kpi-val" id="attPresent">0</div><div class="att-kpi-lbl">Days Present</div></div>
+          <div class="att-kpi"><div class="att-kpi-val" id="attAbsent">0</div><div class="att-kpi-lbl">Days Absent</div></div>
+          <div class="att-kpi"><div class="att-kpi-val" id="attRate">0%</div><div class="att-kpi-lbl">Attendance Rate</div></div>
+          <div class="att-kpi"><div class="att-kpi-val" id="attHours">0h</div><div class="att-kpi-lbl">Total Hours</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Attendance Log</h3></div>
+          <div class="tbl-wrap">
+            <table class="data-tbl">
+              <thead><tr><th>Date</th><th>Day</th><th>Status</th><th>Check In</th><th>Check Out</th><th>Hours</th></tr></thead>
+              <tbody id="attBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────── REPORTS ─────────── -->
+      <section id="pg-reports" class="page-section">
+        <div style="background:linear-gradient(135deg,rgba(79,70,229,.08),rgba(124,58,237,.05));border:1px solid rgba(79,70,229,.15);border-radius:var(--r);padding:20px 24px;margin-bottom:20px;display:flex;align-items:center;gap:16px">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=120&q=80" alt="reports" style="width:56px;height:56px;border-radius:12px;object-fit:cover;flex-shrink:0"/>
+          <div>
+            <h3 style="font-size:16px;font-weight:700;color:var(--t1);margin-bottom:4px">Daily Work Reports</h3>
+            <p style="font-size:13px;color:var(--t2)">Submit your daily work report to keep your manager updated on your progress, blockers, and plan.</p>
+          </div>
+        </div>
+        <div class="reports-grid">
+          <div class="card">
+            <div class="card-head"><h3><i class="fa-solid fa-file-pen" style="color:var(--accent);margin-right:6px"></i>Submit Today's Report</h3></div>
+            <form id="reportForm">
+              <div class="fg"><label>Report Date *</label><input type="date" id="rDate" class="fi"/></div>
+              <div class="fg"><label>Tasks Completed Today *</label><textarea id="rTasks" class="fi" rows="3" placeholder="List everything you accomplished…"></textarea></div>
+              <div class="fg"><label>Challenges Faced</label><textarea id="rChallenges" class="fi" rows="2" placeholder="Any blockers or issues?"></textarea></div>
+              <div class="fg"><label>Plan for Tomorrow</label><textarea id="rPlan" class="fi" rows="2" placeholder="What will you focus on?"></textarea></div>
+              <div class="fg-row">
+                <div class="fg half"><label>Productivity Score</label>
+                  <select id="rScore" class="fi">
+                    <option value="5">⭐⭐⭐⭐⭐ Excellent (5)</option>
+                    <option value="4">⭐⭐⭐⭐ Good (4)</option>
+                    <option value="3">⭐⭐⭐ Average (3)</option>
+                    <option value="2">⭐⭐ Below Average (2)</option>
+                    <option value="1">⭐ Poor (1)</option>
+                  </select>
+                </div>
+                <div class="fg half"><label>Hours Worked</label><input type="number" id="rHours" class="fi" min="1" max="16" placeholder="e.g. 8"/></div>
+              </div>
+              <button type="submit" class="btn-primary btn-full"><i class="fa-solid fa-paper-plane"></i> Submit Report</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3><i class="fa-solid fa-clock-rotate-left" style="color:var(--accent);margin-right:6px"></i>Report History</h3></div>
+            <div id="reportHistory" class="report-history"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────── CALENDAR ─────────── -->
+      <section id="pg-calendar" class="page-section">
+        <div class="cal-layout">
+          <div class="card">
+            <div class="cal-nav-row">
+              <button id="calPrev" class="cal-nav-btn"><i class="fa-solid fa-chevron-left"></i></button>
+              <h3 id="calMonthYear" style="font-size:16px;font-weight:700"></h3>
+              <button id="calNext" class="cal-nav-btn"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="cal-weekdays"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+            <div id="calGrid" class="cal-grid"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Tasks on <span id="calSelDate" style="color:var(--accent)">–</span></h3></div>
+            <div id="calTaskList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────── PROFILE ─────────── -->
+      <section id="pg-profile" class="page-section">
+        <div class="profile-layout">
+          <div class="card profile-card">
+            <div class="prof-cover">
+              <!-- JS fills the cover image -->
+            </div>
+            <div class="prof-avatar-wrap" style="margin-top:-44px">
+              <div class="prof-avatar" id="profAvatarBig">A</div>
+              <button class="prof-cam" id="profCamBtn"><i class="fa-solid fa-camera"></i></button>
+              <input type="file" id="profAvatarInput" accept="image/*" style="display:none"/>
+            </div>
+            <h2 id="profNameBig" style="margin-top:12px">Alex Johnson</h2>
+            <p class="prof-role-lbl" id="profRoleBig">Senior Developer</p>
+            <div class="prof-chips">
+              <span class="chip blue"><i class="fa-solid fa-bolt"></i> High Performer</span>
+              <span class="chip green"><i class="fa-solid fa-star"></i> Top Rated</span>
+            </div>
+            <div class="prof-stats" id="profStats"></div>
+
+            <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border)">
+              <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);margin-bottom:10px">Team Members</p>
+              <div id="teamSection" style="display:flex"></div>
+            </div>
+          </div>
+
+          <div class="profile-right">
+            <div class="card">
+              <div class="card-head"><h3>Personal Information</h3><button id="editProfBtn" class="btn-outline-sm">Edit</button></div>
+              <form id="profileForm">
+                <div class="fg-row">
+                  <div class="fg half"><label>First Name</label><input type="text" id="pfFirst" class="fi" disabled/></div>
+                  <div class="fg half"><label>Last Name</label><input type="text" id="pfLast" class="fi" disabled/></div>
+                </div>
+                <div class="fg-row">
+                  <div class="fg half"><label>Email</label><input type="email" id="pfEmail" class="fi" disabled/></div>
+                  <div class="fg half"><label>Phone</label><input type="text" id="pfPhone" class="fi" disabled/></div>
+                </div>
+                <div class="fg-row">
+                  <div class="fg half"><label>Department</label><input type="text" id="pfDept" class="fi" disabled/></div>
+                  <div class="fg half"><label>Employee ID</label><input type="text" id="pfEmpId" class="fi" disabled/></div>
+                </div>
+                <div class="fg"><label>Bio</label><textarea id="pfBio" class="fi" rows="3" disabled></textarea></div>
+                <div id="profFormBtns" style="display:none;gap:10px;margin-top:16px">
+                  <button type="submit" class="btn-primary">Save Changes</button>
+                  <button type="button" id="cancelProfEdit" class="btn-outline-sm" style="padding:10px 18px">Cancel</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Office photo card -->
+            <div class="card" style="overflow:hidden;padding:0">
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="office" style="width:100%;height:180px;object-fit:cover"/>
+              <div style="padding:18px 22px">
+                <h3 style="font-size:15px;font-weight:700;color:var(--t1);margin-bottom:6px">Engineering Team HQ</h3>
+                <p style="font-size:13px;color:var(--t2)">Building D, Floor 4 · San Francisco, CA</p>
+                <div style="display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap">
+                  <span style="background:rgba(16,185,129,.1);color:var(--green);font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px">● 12 Online Now</span>
+                  <span style="font-size:12px;color:var(--t2)">Next standup: 10:00 AM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /content -->
+  </div><!-- /mainWrap -->
+</div><!-- /appShell -->
+
+<!-- Task Modal -->
+<div id="taskModal" class="modal-bg">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="taskModalTitle">New Task</h3>
+      <button class="modal-x" id="closeTaskModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="taskForm">
+      <input type="hidden" id="taskId"/>
+      <div class="fg"><label>Task Title *</label><input type="text" id="tTitle" class="fi" placeholder="What needs to be done?"/><span class="ferr" id="tTitleErr"></span></div>
+      <div class="fg"><label>Description</label><textarea id="tDesc" class="fi" rows="2" placeholder="Add details…"></textarea></div>
+      <div class="fg-row">
+        <div class="fg half"><label>Priority *</label><select id="tPriority" class="fi"><option value="">Select…</option><option value="high">🔴 High</option><option value="medium">🟡 Medium</option><option value="low">🟢 Low</option></select></div>
+        <div class="fg half"><label>Status</label><select id="tStatus" class="fi"><option value="todo">To Do</option><option value="inprogress">In Progress</option><option value="done">Done</option></select></div>
+      </div>
+      <div class="fg-row">
+        <div class="fg half"><label>Due Date</label><input type="date" id="tDue" class="fi"/></div>
+        <div class="fg half"><label>Assignee</label><input type="text" id="tAssignee" class="fi" placeholder="Name…"/></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-outline-sm" id="cancelTaskModal" style="padding:10px 20px">Cancel</button>
+        <button type="submit" class="btn-primary">Save Task</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Confirm Delete Modal -->
+<div id="confirmModal" class="modal-bg">
+  <div class="modal-box" style="max-width:380px">
+    <div class="modal-head"><h3>Delete Task</h3><button class="modal-x" id="closeConfirm"><i class="fa-solid fa-xmark"></i></button></div>
+    <p style="color:var(--t2);line-height:1.7;margin-bottom:4px">Are you sure you want to delete this task? This action <strong>cannot</strong> be undone.</p>
+    <div class="modal-foot">
+      <button class="btn-outline-sm" id="cancelConfirm" style="padding:10px 20px">Cancel</button>
+      <button class="btn-danger" id="doDelete"><i class="fa-solid fa-trash-can"></i> Delete</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script src="js/db.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/attendance.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Set hero banner date
+  document.getElementById('heroBannerDate').textContent = new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+</script>
+</body>
+</html>
